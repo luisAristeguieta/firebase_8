@@ -29,6 +29,10 @@ function App() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (consultaActiva === "todas") {
+      return;
+    }
+
     let cancelado = false;
 
     async function cargarVehiculos() {
@@ -82,8 +86,6 @@ function App() {
         </p>
       </header>
 
-      <VehiculoListaPaginada />
-
       <section className="query-panel" aria-label="Consultas compuestas">
         <div className="query-pills" role="tablist">
           {CONSULTAS_VEHICULOS.map((consulta) => {
@@ -111,12 +113,18 @@ function App() {
             </code>
           </div>
           <span className="query-meta__count">
-            {cargando ? "Consultando..." : `${vehiculos.length} resultados`}
+            {consultaActiva === "todas"
+              ? "10 por página"
+              : cargando
+                ? "Consultando..."
+                : `${vehiculos.length} resultados`}
           </span>
         </div>
       </section>
 
-      {cargando ? (
+      {consultaActiva === "todas" ? (
+        <VehiculoListaPaginada />
+      ) : cargando ? (
         <div className="state-card">Cargando vehículos desde Firestore...</div>
       ) : error ? (
         <div className="state-card state-card--error" role="alert">

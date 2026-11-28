@@ -129,83 +129,49 @@ export function VehiculoListaPaginada() {
   const finRango = inicioRango + vehiculos.length - 1;
 
   return (
-    <section className="pagination-card">
-      <div className="pagination-card__header">
-        <div>
-          <h2 className="pagination-card__title">
-            Listado Paginado (10 por página)
-          </h2>
-          <p className="pagination-card__subtitle">
-            Consulta real en Firestore con{" "}
-            <code>orderBy("marca", "asc")</code>, <code>limit(10)</code> y{" "}
-            <code>startAfter(ultimoDocumento)</code>.
-          </p>
-        </div>
-        <div className="pagination-card__badges">
-          <span className="pagination-pill pagination-pill--page">
-            Página {paginaActual}
-          </span>
-          <span className="pagination-pill">
-            {vehiculos.length > 0
-              ? `Registros ${inicioRango}–${finRango} (${vehiculos.length} visibles)`
-              : "Sin registros"}
-          </span>
-        </div>
-      </div>
-
+    <>
       {cargando ? (
-        <div className="state-box">
+        <div className="state-card">
           Cargando página {paginaActual} desde Firestore...
         </div>
       ) : error ? (
-        <div className="state-box state-box--error">
-          <strong>Error al consultar Firestore:</strong> {error}
+        <div className="state-card state-card--error" role="alert">
+          Error al consultar Firestore: {error}
         </div>
       ) : vehiculos.length === 0 ? (
-        <div className="state-box">
+        <div className="state-card">
           No hay vehículos disponibles en esta página.
         </div>
       ) : (
-        <div className="table-scroll">
-          <table className="vehicles-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Marca</th>
-                <th>Modelo</th>
-                <th>Tipo</th>
-                <th>Año</th>
-                <th>Precio</th>
-                <th>Stock</th>
-              </tr>
-            </thead>
-            <tbody>
-              {vehiculos.map((v, idx) => (
-                <tr key={v.id}>
-                  <td className="row-index">{inicioRango + idx}</td>
-                  <td className="brand-cell">{v.marca}</td>
-                  <td>{v.modelo}</td>
-                  <td>
-                    <span className={`type-badge ${CLASE_TIPO[v.tipo] ?? ""}`}>
-                      {v.tipo}
-                    </span>
-                  </td>
-                  <td>{v.anio}</td>
-                  <td className="price-cell">{formatoPrecio.format(v.precio)}</td>
-                  <td>
-                    <span
-                      className={`stock-pill ${
-                        v.stock === 0 ? "stock-pill--zero" : "stock-pill--ok"
-                      }`}
-                    >
-                      {v.stock === 0 ? "Sin stock" : `${v.stock} uds`}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <main className="vehicles-grid">
+          {vehiculos.map((v) => (
+            <article key={v.id} className="vehicle-card">
+              <div>
+                <div className="vehicle-card__top">
+                  <span className={`type-badge ${CLASE_TIPO[v.tipo]}`}>
+                    {v.tipo}
+                  </span>
+                  <span className="vehicle-card__year">Año {v.anio}</span>
+                </div>
+                <p className="vehicle-card__brand">{v.marca}</p>
+                <h3 className="vehicle-card__model">{v.modelo}</h3>
+              </div>
+
+              <div className="vehicle-card__footer">
+                <span className="vehicle-card__price">
+                  {formatoPrecio.format(v.precio)}
+                </span>
+                <span
+                  className={`stock-pill ${
+                    v.stock > 0 ? "stock-pill--available" : "stock-pill--empty"
+                  }`}
+                >
+                  {v.stock > 0 ? `Stock: ${v.stock}` : "Agotado (0)"}
+                </span>
+              </div>
+            </article>
+          ))}
+        </main>
       )}
 
       <div className="pagination-controls">
@@ -219,8 +185,10 @@ export function VehiculoListaPaginada() {
         </button>
 
         <span className="pagination-controls__info">
-          Página <strong>{paginaActual}</strong> · Mostrando{" "}
-          {vehiculos.length} de {TAMANO_PAGINA} máx.
+          <strong>Página {paginaActual}</strong> ·{" "}
+          {vehiculos.length > 0
+            ? `Registros ${inicioRango}–${finRango}`
+            : "Sin registros"}
         </span>
 
         <button
@@ -232,6 +200,6 @@ export function VehiculoListaPaginada() {
           Siguiente →
         </button>
       </div>
-    </section>
+    </>
   );
 }
