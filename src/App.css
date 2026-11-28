@@ -296,3 +296,116 @@
     font-size: 24px;
   }
 }
+
+
+/* ===== PAGINATION CARD (DESIGN.md) ===== */
+.pagination-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-ash);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-xl);
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.pagination-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.pagination-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 4px;
+}
+
+.pagination-card__subtitle {
+  font-size: 0.92rem;
+  color: var(--color-graphite);
+}
+
+.pagination-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pagination-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--color-linen);
+  border: 1px solid var(--color-ash);
+  color: var(--color-ink);
+}
+
+.pagination-pill--page {
+  background: var(--color-marigold);
+  border-color: var(--color-ink);
+}
+
+.row-index {
+  color: var(--color-graphite);
+  font-weight: 600;
+  width: 44px;
+}
+
+.pagination-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-ash);
+}
+
+.pagination-controls__info {
+  font-size: 0.9rem;
+  color: var(--color-graphite);
+}
+
+.pagination-btn {
+  appearance: none;
+  border: 1.5px solid var(--color-ink);
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+  box-shadow: var(--shadow-subtle);
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: var(--color-linen);
+  transform: translateY(-1px);
+}
+
+.pagination-btn--primary {
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.pagination-btn--primary:hover:not(:disabled) {
+  background: var(--color-graphite);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+}

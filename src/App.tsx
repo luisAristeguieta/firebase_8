@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import { VehiculoListaPaginada } from "./components/VehiculoListaPaginada.tsx";
 import {
   CONSULTAS_VEHICULOS,
   ejecutarConsultaVehiculos,
@@ -72,13 +73,16 @@ function App() {
       />
 
       <header className="app-header">
-        <span className="app-header__tag">Taller 7 · Firestore Índices</span>
+        <span className="app-header__tag">Taller 8 · Paginación Eficiente</span>
         <h1 className="app-header__title">Catálogo de Vehículos</h1>
         <p className="app-header__subtitle">
-          Explora la colección <code>vehiculos</code> y prueba las 4 consultas
-          compuestas respaldadas por índices en Firebase.
+          Paginación real de 10 en 10 registros con Cloud Firestore usando{" "}
+          <code>orderBy()</code>, <code>limit(10)</code> y{" "}
+          <code>startAfter()</code>.
         </p>
       </header>
+
+      <VehiculoListaPaginada />
 
       <section className="query-panel" aria-label="Consultas compuestas">
         <div className="query-pills" role="tablist">
